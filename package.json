@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-ambition",
-  "version": "1.0.0",
-  "description": "Make your prompts more ambitious. Unlock AI's full potential — adds the /ambition slash command and bundled ambition skill.",
+  "version": "2.0.0",
+  "description": "Make your prompts more ambitious. Unlock AI's full potential — adds the /ambition slash command and bundled ambition skill (v2.0: 100x framing, raw-data falsification, and /goal autopilot).",
   "icon": "./icon.svg",
   "type": "module",
   "main": "lib/index.js",

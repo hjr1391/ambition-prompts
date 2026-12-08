@@ -1,7 +1,7 @@
 {
   "name": "ambition",
-  "version": "1.0.0",
-  "description": "Make your prompts more ambitious. Unlock AI's full potential — adds the /ambition slash command and bundled ambition skill.",
+  "version": "2.0.0",
+  "description": "Make your prompts more ambitious. Unlock AI's full potential — adds the /ambition slash command and bundled ambition skill (v2.0).",
   "author": {
     "name": "Gary Huang",
     "url": "https://github.com/hjr1391"

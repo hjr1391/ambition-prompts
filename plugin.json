@@ -1,8 +1,8 @@
 {
   "name": "ambition",
   "displayName": "Ambition",
-  "version": "1.0.0",
-  "description": "让需求更有野心，释放 AI 最大潜能。输入 /ambition，一键把想法升级为高标准、可直接交给 /goal 跑完的任务书。",
+  "version": "2.0.0",
+  "description": "让需求更有野心，释放 AI 最大潜能。输入 /ambition，一键输出「探索与原材证伪」或「/goal 全自动攻坚」高标准任务书。",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Gary Huang",

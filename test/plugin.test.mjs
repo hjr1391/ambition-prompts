@@ -8,14 +8,25 @@ import {
   parseSkillMarkdown,
 } from '../lib/index.js'
 
-test('SKILL.md has valid frontmatter compatible with DSH and Antigravity', async () => {
+test('SKILL.md v2.0 has valid frontmatter and embeds core v2.0 engineering mechanisms', async () => {
   const skill = await loadAmbitionSkill()
   assert.equal(skill.name, 'ambition')
   assert.match(skill.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   assert.ok(skill.description.length > 20, 'description should be non-trivial')
   assert.ok(skill.description.length <= 500, `description exceeds 500 chars: ${skill.description.length}`)
-  assert.ok(skill.content.includes('PROGRESS.md'))
-  assert.ok(skill.content.includes('BLOCKED.md'))
+
+  // Core v2.0 pillars (Felix + Lauren Tan @poteto + 100x exploration/falsification)
+  for (const marker of [
+    '模式 A',
+    '模式 B',
+    'vacuously true',
+    'Attack the Premise',
+    'Why not double?',
+    'PROGRESS.md',
+    'BLOCKED.md',
+  ]) {
+    assert.ok(skill.content.includes(marker), `SKILL.md missing v2.0 pillar: ${marker}`)
+  }
 })
 
 test('SVG icons follow Another Solution Lab Klein Blue 5-rule spec', async () => {
@@ -32,13 +43,18 @@ test('SVG icons follow Another Solution Lab Klein Blue 5-rule spec', async () =>
   }
 })
 
-test('plugin.json and package.json stay valid and aligned', async () => {
+test('all plugin manifests stay valid, version-aligned at 2.0.0, and free of hype buzzwords', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const agy = JSON.parse(await readFile(new URL('../plugin.json', import.meta.url), 'utf8'))
+  const claude = JSON.parse(await readFile(new URL('../.claude-plugin/plugin.json', import.meta.url), 'utf8'))
   const en = JSON.parse(await readFile(new URL('../locale/en.json', import.meta.url), 'utf8'))
   const zh = JSON.parse(await readFile(new URL('../locale/zh.json', import.meta.url), 'utf8'))
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 
   assert.equal(pluginName, 'ambition')
+  assert.equal(pkg.version, '2.0.0')
+  assert.equal(agy.version, '2.0.0')
+  assert.equal(claude.version, '2.0.0')
   assert.equal(pkg.icon, './icon.svg')
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml')
   assert.equal(agy.name, 'ambition')
@@ -46,6 +62,9 @@ test('plugin.json and package.json stay valid and aligned', async () => {
   assert.equal(agy.suggestedPrompts.length, 3)
   assert.equal(en.meta.detail, 'docs/DETAIL.md')
   assert.equal(zh.meta.detail, 'docs/DETAIL.zh.md')
+
+  // Enforce Another Solution Lab restrained copy guardrail
+  assert.ok(!/(王炸|颠覆|史诗级|吊打|赋能|100% 零幻觉)/.test(readme), 'README contains banned hype buzzword')
 })
 
 test('Cordis apply() registers bundled ambition skill and /ambition command', async () => {
@@ -87,7 +106,7 @@ test('Cordis apply() registers bundled ambition skill and /ambition command', as
   assert.equal(listed[0].invocation.userInvocable, true)
 
   const fullSkill = await providers[0].get(listed[0], {})
-  assert.ok(fullSkill.content.includes('六维框架'))
+  assert.ok(fullSkill.content.includes('Ambition v2.0'))
 
   // Verify /ambition command with input + attachment
   assert.ok(commands.has('ambition'))
