@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Official Home (`LAB-01`):** This project is officially maintained under **Another Solution Lab** at **[`another-solution-lab/ambition-prompts`](https://github.com/another-solution-lab/ambition-prompts)** (`LAB-01 · By Gary`). This personal repository is preserved as a mirror for existing stargazers and links.
+
 <p align="center">
   <img src="assets/logo.svg" alt="Ambition Prompts Logo" width="84" height="84" />
 </p>
