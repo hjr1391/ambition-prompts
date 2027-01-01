@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <code>ANOTHER SOLUTION LAB // LAB-01 · BY GARY · v2.0</code>
+  <code>ANOTHER SOLUTION LAB // LAB-01 · BY GARY · v2.1</code>
 </p>
 
 <h1 align="center">Ambition Prompts · 野心提示词</h1>
@@ -22,7 +22,7 @@
 
 > **不做概念玩具 · 把人还给灵感。**
 >
-> 很多时候不是 AI 做不到，而是我们用 2024 年的成本心智，在想法冒出来的第一秒就自己把它毙掉了。**先许愿，再让 AI 低成本探索与证伪**——本工具融合了 Claude Code 负责人 Felix Rieseberg（[*How to be more ambitious*](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)）、Lauren Tan `@poteto`（[pstack](https://github.com/cursor/plugins/tree/main/pstack) `/sharpen` · `/reframe` · Delusional Prompts）与社区 100× 实战工作流：外壳极简易用，内核把**目标妄想**与**安全网妄想**锁在一起。
+> 很多时候不是 AI 做不到，而是我们用 2024 年的成本心智，在想法冒出来的第一秒就自己把它毙掉了。**先许愿，再让 AI 低成本探索与证伪**——本工具融合了 Claude Code 负责人 Felix Rieseberg（[*How to be more ambitious*](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)）、Lauren Tan `@poteto`（[pstack](https://github.com/cursor/plugins/tree/main/pstack) `/sharpen` · `/reframe` · Delusional Prompts）、翁家翌 Jiayi Weng（[*Beating Neural Nets with Code*](https://trinkle23897.github.io/beating-neural-nets/) · Heuristic Learning）与社区 100× 实战工作流：外壳极简易用，内核把**目标妄想**、**编译脱模**与**安全网/扰动压测**锁在一起。
 
 ---
 
@@ -79,12 +79,12 @@ git clone https://github.com/another-solution-lab/ambition-prompts.git ~/.gemini
 
 ---
 
-## v2.0 双模式自动分流
+## v2.1 双模式自动分流
 
 | 模式 | 适用场景 | 核心产出 |
 | :--- | :--- | :--- |
-| **模式 A · 探索与证伪** | 架构体检、找 100× 性能/降本/减法盲点、产品与商业压测 | **严禁先改代码**；先多路狂想探索（建议配 `/swarm`），再由独立红队**亲手查原始代码/日志/数据**证伪，低成本筛出真方案 |
-| **模式 B · `/goal` 全自动攻坚** | 明确要动手改代码并自动跑到验收交付 | `1800 ~ 3600` 字符、零人工卡点；串联「探索证伪 → 单变量消融 + `PROGRESS.md` → 盲测验收与结构固化」及三道止损线 |
+| **模式 A · 探索与证伪** | 架构体检、找 100× 性能/降本/减法盲点、产品与商业压测 | **严禁先改生产代码**；先多路狂想探索与极简纯代码只读摸底（建议配 `/swarm`），再由独立红队**亲手查原始代码/日志/数据**证伪，低成本筛出真方案 |
+| **模式 B · `/goal` 全自动攻坚** | 明确要动手改代码并自动跑到验收交付 | `1800 ~ 3600` 字符、零人工卡点；串联「探索与极简基线证伪 → 失败轨迹驱动的单变量进化 + `PROGRESS.md` → 扰动盲测验收与结构固化」及三道止损线 |
 
 ---
 
@@ -96,7 +96,7 @@ git clone https://github.com/another-solution-lab/ambition-prompts.git ~/.gemini
 | :--- | :--- | :--- |
 | **进攻 · 性能** | 不加资源不降质，核心能力提升 **100×** | 放弃局部微调，转向预计算、索引重构或直接消灭冗余环节 |
 | **进攻 · 减法** | 不减任何功能，把代码库或流程步骤**砍掉一半（−50%）** | 内联单调用封装、合并重复状态机、清除历史死代码 |
-| **进攻 · 降本** | 不降交付质量，把 Token / 算力 / 运营成本**干掉 90%** | 路由分层、模型蒸馏/小模型前置、缓存与批量化重构 |
+| **进攻 · 降本与编译脱模** | 不降交付质量，把成本**干掉 90%**，追问能否**构建期强 Agent 搜解、运行期零 LLM/零重型模型（Compile-to-Code）** | 把反复黑盒推理编译为确定性白盒代码、极简规则或搜索算法，彻底压低运行时成本 |
 | **进攻 · 缩时** | 不降质量，把端到端交付周期**压到 1/10** | 自动化流水线、并行化与消除人工等待瓶颈 |
 | **进攻 · 规模压测** | 假设用户量/数据量暴涨 **100×**，今天哪些决策立刻失效？ | 提前暴露单点瓶颈、锁竞争与存储结构天花板 |
 | **进攻 · 要素突变** | 假设 AI 成本再降 **100×**，当前哪些设计其实根本没必要？ | 重新审视被旧成本锁死的产品交互与工作流假设 |
@@ -112,8 +112,8 @@ git clone https://github.com/another-solution-lab/ambition-prompts.git ~/.gemini
 | **1. 去 How + 词汇升维** | 剥离多余实现步骤与未证实猜测；注入 3~5 个精准专业词（含跨界借词与**类比失效边界**） | 告别模糊口语和“请扮演专家”的换壳话术，用精确词汇压缩意图 |
 | **2. 第一性原理三问** | 强追「为什么做 / 为什么这么做 / **还有没有必要存在**」 | 防止在一条本该被删除的旧路径上白做 10% 微调 |
 | **3. 实验拍板分权** | 能靠最小原型/实验分胜负的技术选型由 Agent 实测推荐；只把产品偏好留给人 | 既防止 Agent 动辄停下来问人，又防止它越权拍板产品取舍 |
-| **4. 探索与原材证伪分离** | 探索先不改代码；**独立红队必须亲手回查原始代码、日志与运行数据，严禁只审报告** | 专治“探索报告通篇逻辑顺滑，唯独第一行基线数据是编的” |
-| **5. 解释数字 + 反空真** | 性能增益必过三问（真实 Profile 指出 Limiter / 确认真执行与输出等价 / 多轮 A/B 中位数）+ 查 `vacuously true` | 杜绝空输入假绿测试、缓存测速作弊与局部微优化夸大端到端收益 |
+| **4. 探索、极简基线与轨迹进化** | 探索禁改生产代码，先测极简纯代码基线；独立红队**亲手查原始代码/日志/数据**；迭代必读**失败轨迹（Failure Trace）**再改规则 | 既防“探索报告第一行基线是编的”，又防在重型旧架构上只盯总分盲改 |
+| **5. 解释数字 + 反空真 + 扰动压测** | 性能增益必过三问（真实 Profile Limiter / 真执行与输出等价 / 多轮 A/B 中位数）+ 查 `vacuously true` + **扰动/Sim2Real 压测** | 杜绝空输入假绿测试、缓存测速作弊，以及极简启发式在干净沙盒里开环过拟合 |
 | **6. 前提止损 + 结构沉淀** | 同前提连败 2 次先 **Attack the Premise** 证伪前提；高频踩坑固化进测试/Lint/脚本而非堆散文 | 防止 `/goal` 无人值守死循环空烧额度，让规则真正可执行 |
 
 ---
@@ -132,9 +132,9 @@ git clone https://github.com/another-solution-lab/ambition-prompts.git ~/.gemini
 ├── plugin.json                       # Antigravity 原生插件清单
 ├── .claude-plugin/plugin.json        # Claude Code 插件清单
 ├── commands/ambition.md              # 通用 Markdown /ambition 斜杠命令
-├── skills/ambition/SKILL.md          # 统一标准 Agent Skill v2.0（单一事实源）
-├── meta-prompt-ambition-upgrader.md  # 独立可复制版通用元提示词 v2.0
-├── test/plugin.test.mjs              # 插件/清单/蓝章 SVG/v2.0 规格单元测试（npm test）
+├── skills/ambition/SKILL.md          # 统一标准 Agent Skill v2.1（单一事实源）
+├── meta-prompt-ambition-upgrader.md  # 独立可复制版通用元提示词 v2.1
+├── test/plugin.test.mjs              # 插件/清单/蓝章 SVG/v2.1 规格单元测试（npm test）
 └── LICENSE                           # MIT License
 ```
 

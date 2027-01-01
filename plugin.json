@@ -1,7 +1,7 @@
 {
   "name": "ambition",
   "displayName": "Ambition",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "让需求更有野心，释放 AI 最大潜能。输入 /ambition，一键输出「探索与原材证伪」或「/goal 全自动攻坚」高标准任务书。",
   "logo": "assets/logo.svg",
   "author": {
