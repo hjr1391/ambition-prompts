@@ -8,14 +8,14 @@ import {
   parseSkillMarkdown,
 } from '../lib/index.js'
 
-test('SKILL.md v2.0 has valid frontmatter and embeds core v2.0 engineering mechanisms', async () => {
+test('SKILL.md v2.1 has valid frontmatter and embeds core v2.1 engineering mechanisms', async () => {
   const skill = await loadAmbitionSkill()
   assert.equal(skill.name, 'ambition')
   assert.match(skill.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/)
   assert.ok(skill.description.length > 20, 'description should be non-trivial')
   assert.ok(skill.description.length <= 500, `description exceeds 500 chars: ${skill.description.length}`)
 
-  // Core v2.0 pillars (Felix + Lauren Tan @poteto + 100x exploration/falsification)
+  // Core v2.0 + v2.1 pillars (Felix + Lauren Tan @poteto + Jiayi Weng Heuristic Learning)
   for (const marker of [
     '模式 A',
     '模式 B',
@@ -24,8 +24,11 @@ test('SKILL.md v2.0 has valid frontmatter and embeds core v2.0 engineering mecha
     'Why not double?',
     'PROGRESS.md',
     'BLOCKED.md',
+    'Compile-to-Code',
+    'Failure Trace',
+    'Sim2Real',
   ]) {
-    assert.ok(skill.content.includes(marker), `SKILL.md missing v2.0 pillar: ${marker}`)
+    assert.ok(skill.content.includes(marker), `SKILL.md missing v2.1 pillar: ${marker}`)
   }
 })
 
@@ -43,7 +46,7 @@ test('SVG icons follow Another Solution Lab Klein Blue 5-rule spec', async () =>
   }
 })
 
-test('all plugin manifests stay valid, version-aligned at 2.0.0, and free of hype buzzwords', async () => {
+test('all plugin manifests stay valid, version-aligned at 2.1.0, and free of hype buzzwords', async () => {
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
   const agy = JSON.parse(await readFile(new URL('../plugin.json', import.meta.url), 'utf8'))
   const claude = JSON.parse(await readFile(new URL('../.claude-plugin/plugin.json', import.meta.url), 'utf8'))
@@ -52,9 +55,9 @@ test('all plugin manifests stay valid, version-aligned at 2.0.0, and free of hyp
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 
   assert.equal(pluginName, 'ambition')
-  assert.equal(pkg.version, '2.0.0')
-  assert.equal(agy.version, '2.0.0')
-  assert.equal(claude.version, '2.0.0')
+  assert.equal(pkg.version, '2.1.0')
+  assert.equal(agy.version, '2.1.0')
+  assert.equal(claude.version, '2.1.0')
   assert.equal(pkg.icon, './icon.svg')
   assert.equal(pkg.dsh?.bundle?.patch, './cordis.patch.yml')
   assert.equal(agy.name, 'ambition')
@@ -106,7 +109,7 @@ test('Cordis apply() registers bundled ambition skill and /ambition command', as
   assert.equal(listed[0].invocation.userInvocable, true)
 
   const fullSkill = await providers[0].get(listed[0], {})
-  assert.ok(fullSkill.content.includes('Ambition v2.0'))
+  assert.ok(fullSkill.content.includes('Ambition v2.1'))
 
   // Verify /ambition command with input + attachment
   assert.ok(commands.has('ambition'))
